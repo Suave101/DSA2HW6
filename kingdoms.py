@@ -22,28 +22,32 @@ def Full_DFS(numTownsP1: int, towns: list):
     S = deque()
     backpointers = {}
     visitedFoundFinished = [[False, -1, -1] for _ in range(numTownsP1)]
+    iters = [iter(adj) for adj in towns]
     time = 0
+
     for i in range(1, numTownsP1):
         if not visitedFoundFinished[i][0]:
+            visitedFoundFinished[i][0] = True
             time += 1
             visitedFoundFinished[i][1] = time
             S.append(i)
-        while S:
-            cur = S[-1]
-            visitedFoundFinished[cur][0] = True
-            for neighbor in towns[cur]:
-                if not visitedFoundFinished[neighbor][0]:
-                    visitedFoundFinished[neighbor][0] = True
+
+            while S:
+                cur = S[-1]
+                for neighbor in iters[cur]:
+                    if not visitedFoundFinished[neighbor][0]:
+                        visitedFoundFinished[neighbor][0] = True
+                        time += 1
+                        visitedFoundFinished[neighbor][1] = time
+                        backpointers[neighbor] = cur
+                        S.append(neighbor)
+                        break
+                else:
+                    S.pop()
                     time += 1
-                    visitedFoundFinished[neighbor][1] = time
-                    backpointers[neighbor] = cur
-                    S.append(neighbor)
-                    break
-            else:
-                S.pop()
-                time += 1
-                visitedFoundFinished[cur][2] = time
-    return backpointers
+                    visitedFoundFinished[cur][2] = time
+
+    return backpointers, visitedFoundFinished
 
 if __name__ == "__main__":
     it = iter(map(int, sys.stdin.read().split()))
