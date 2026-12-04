@@ -1,0 +1,8 @@
+Yay! Found a solution.
+Fill Jug 1 [a = 3, b = 0]
+Pour Jug 1 -> Jug 2 [a = 0, b = 3]
+Fill Jug 1 [a = 3, b = 3]
+Pour Jug 1 -> Jug 2 [a = 2, b = 4]
+Empty Jug 2 [a = 2, b = 0]
+Pour Jug 1 -> Jug 2 [a = 0, b = 2]
+Fill Jug 1 [a = 3, b = 2]
