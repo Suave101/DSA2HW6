@@ -72,4 +72,4 @@ if __name__ == "__main__":
         k, labels = find_kingdoms(num_towns_p1, rev_towns, finish_order)
 
         print(k)
-        print(" ".join(map(str, labels[1:])), end="")
+        print(" ".join(map(str, labels[1:])) + " ", end="")
